@@ -1,14 +1,20 @@
 class Solution {
 public:
     int firstUniqChar(string s) {
-        int i,flag,arr[26] = {0};
-    for(i=0;s[i]!='\0';i++){
-        arr[s[i] - 'a']++;
-        }
-    for(i=0;s[i]!='\0';i++){
-            if(arr[s[i]- 'a'] == 1)
-            return i;
-            }      
+    int len,i,c;
+    len = s.size();
+    map <char,int> space;
+
+    for(auto i : s)
+    {
+        space[i]++;
+    }
+
+    for(i=0;i<len;i++)
+    {
+        if(space[s[i]] == 1)
+        return i;
+    }
     return -1;
     }
 };
