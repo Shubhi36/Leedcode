@@ -1,24 +1,20 @@
 class Solution {
 public:
     bool containsNearbyDuplicate(vector<int>& nums, int k) {
-        vector<pair<int,int>> space;
-        int i,j,len;
+        map <int,int> space;
+        int len,i,key;
         len = nums.size();
-
         for(i=0;i<len;i++)
         {
-            space.push_back({nums[i],i});
+            if(space.find(nums[i]) != space.end() && abs(space[nums[i]] - i) <= k)
+            {
+                return true;
+            } 
+            else
+            {
+                space[nums[i]] = i;
+            }
         }
-
-        sort(space.begin(),space.end());
-
-        for(i=0;i<len-1;i++)
-        {
-            if(space[i].first == space[i+1].first && abs(space[i].second - space[i+1].second) <= k)
-            return true;
-        }
-
         return false;
-        
     }
 };
