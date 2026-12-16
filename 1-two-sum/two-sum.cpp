@@ -1,30 +1,25 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        int i,len,j;
+        int i,len,comp;
         len = nums.size();
-        vector <pair<int,int>> space;
-        vector <int> ox;
+        unordered_map <int,int> space;
+        vector <int> ox(2,-1);
+
         for(i=0;i<len;i++)
         {
-            space.push_back({nums[i],i});
+            space[nums[i]] = i;
         }
-        sort(space.begin(),space.end());
-        i = 0;
-        j = len-1;
-        while(i<=j)
+        for(i=0;i<len;i++)
         {
-            if(space[i].first+space[j].first == target)
+            comp = target - nums[i];
+            if(space.find(comp) != space.end() && space[comp]!=i)
             {
-                ox.push_back(space[i].second);
-                ox.push_back(space[j].second);
-                break;
+                ox[0]=i;
+                ox[1]=space[comp];
+                return ox;
             }
-            if(space[i].first+space[j].first>target)
-            j--;
-            else
-            i++;
         }
-        return ox;
+        return (ox);
     }
 };
