@@ -1,28 +1,38 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int len,i,count,maxsize,currentsize,j;
+        int len,i,currentlen,maxlen,j;
         len = s.size();
-        if(len == 1)
-        return 1;
-        maxsize = 0;
-        vector <int> alpha(128,0);
-        i = 0;
-        j = 0;
-        while(j<len)
-        {
-            alpha[s[j]]++;
-            while(alpha[s[j]] == 2)
-                {
-                    alpha[s[i]]--;
+        unordered_map <char,int> mp;
 
-                    i++;
-                }
-            currentsize = (j-i)+1;
-            if(currentsize>maxsize)
-            maxsize = currentsize;
-            j++;
+        for(i=0;i<len;i++)
+        {
+            mp[s[i]] = 1;
         }
-        return maxsize;
+        currentlen = 0;
+        maxlen = 0;
+        j = 0;
+        i = 0;
+        while(i < len)
+        {
+            if(mp[s[i]] == 1)
+            {
+                currentlen++;
+                mp[s[i]] = 0;
+                i++;
+            }
+            else
+            {
+                if(mp[s[j]] == 0)
+                {
+                    mp[s[j]] = 1;
+                    currentlen--; 
+                    j++;
+                }
+            }
+            if(maxlen<currentlen)
+            maxlen = currentlen;
+        }
+        return maxlen;
     }
 };
