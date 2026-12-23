@@ -3,8 +3,8 @@ public:
     bool isAnagram(string s, string t) {
         int len,i;
         len = s.size();
-        map <char,int> mpp1;
-        map <char,int> mpp2;
+        unordered_map <char,int> mpp1;
+        unordered_map <char,int> mpp2;
 
         if(s.size() != t.size())
         return false;
