@@ -4,7 +4,7 @@ public:
         int len,i;
         len = arr.size();
         unordered_map <int,int> mpp1;
-        unordered_map <int,int> mpp2;
+        set <int> sett;
 
         for(i=0;i<len;i++)
         {
@@ -15,8 +15,8 @@ public:
 
         for(auto i : mpp1)
         {
-            if(mpp2.find(i.second) == mpp2.end())
-            mpp2[i.second] = 1;
+            if(sett.find(i.second) == sett.end())
+            sett.insert(i.second);
             else
             return false;
         }
