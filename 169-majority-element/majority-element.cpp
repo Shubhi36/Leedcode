@@ -1,25 +1,21 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int len,i,val,count;
-        len = nums.size();
-        i = 0;
-        val = 0;
-        count = 0;
-        while(i<len)
+        int maxelement,i,max;
+        unordered_map <int,int> mpp;
+        for(auto i : nums)
         {
-            if(count == 0)
-            {
-                val = nums[i];
-                count = 1;
-            }
-            else
-            {if(val == nums[i])
-            count++;
-            else
-            count--;}
-            i++;
+            mpp[i]++;
         }
-        return val;
+        max = 0;
+        for(auto i : mpp)
+        {
+            if(i.second > max)
+            {
+                maxelement = i.first;
+                max = i.second;
+            }
+        }
+        return maxelement;
     }
 };
