@@ -16,9 +16,9 @@ public:
 
             if(mpp.find(sum-k) != mpp.end())
             count += mpp[sum-k];
-
-            mpp[sum]++;
             
+            mpp[sum]++;
+
             i++;
         }
         return count;
