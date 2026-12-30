@@ -7,7 +7,7 @@ public:
 
         if(len <= 1)
         return 1;
-        
+
         currentans = 0;
         ans = 0;
         i = 0;
@@ -17,7 +17,7 @@ public:
         {
             mpp[fruits[j]]++;
 
-            if(mpp.size() > 2)
+            while(mpp.size() > 2)
             {
                 mpp[fruits[i]]--;
 
