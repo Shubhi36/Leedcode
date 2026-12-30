@@ -1,53 +1,37 @@
 class Solution {
 public:
     int totalFruit(vector<int>& fruits) {
-        int len,i,j,basket1,basket2,count1,count2,currentans,ans;
+        int len,i,j,currentans,ans;
+        unordered_map <int,int> mpp;
         len = fruits.size();
+
         if(len <= 1)
         return 1;
-        basket1 = fruits[0];
-        basket2 = -1;
-        count1 = 1;
-        count2 = 0;
+        
+        currentans = 0;
+        ans = 0;
         i = 0;
-        j = 1;
+        j = 0;
         
         while(j<len)
         {
-            if(fruits[j] == basket1)
+            mpp[fruits[j]]++;
+
+            if(mpp.size() > 2)
             {
-                basket1 = fruits[j];
-                count1++;
+                mpp[fruits[i]]--;
+
+                if(mpp[fruits[i]] == 0)
+                mpp.erase(fruits[i]);
+
+                i++;
             }
-            else if(basket2 == -1 || fruits[j] == basket2)
-            {
-                basket2 = fruits[j];
-                count2++;
-            }
-            else
-            {
-                while(count1 > 0 && count2 > 0)
-                {
-                    if(fruits[i] == basket1)
-                    count1--;
-                    else if(fruits[i] == basket2)
-                    count2--;
-                    i++;
-                }
-                if(count1 == 0)
-                {
-                    basket1 = fruits[j];
-                    count1++;
-                }
-                if(count2 == 0)
-                {
-                    basket2 = fruits[j];
-                    count2++;
-                }
-            }
+            
             currentans = j-i+1;
-            if(ans < currentans)
+
+            if(currentans > ans)
             ans = currentans;
+
             j++;
         }
         return ans;
